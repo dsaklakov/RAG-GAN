@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: rag-gan
+    env: docker
+    plan: free
+    autoDeploy: true

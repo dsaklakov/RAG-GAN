@@ -1,4 +1,5 @@
 import json
+import os
 from typing import Dict
 
 import streamlit as st
@@ -25,6 +26,14 @@ from storage.openai_stores import (
 
 st.set_page_config(page_title="RAG-GAN (OpenAI Hosted)", layout="wide")
 init_db()
+
+
+PLACEHOLDER_SECRET_VALUES = {
+    "",
+    "<your real key>",
+    "<valid key>",
+    "replace_me",
+}
 
 
 def load_prompts() -> Dict[str, str]:
@@ -90,9 +99,9 @@ def auth_gate() -> str:
 
 
 def require_client():
-    api_key = st.secrets.get("OPENAI_API_KEY", "")
-    if not api_key or "<valid key>" in api_key:
-        st.error("OPENAI_API_KEY missing in .streamlit/secrets.toml")
+    api_key = st.secrets.get("OPENAI_API_KEY", "").strip() or os.getenv("OPENAI_API_KEY", "").strip()
+    if api_key.lower() in PLACEHOLDER_SECRET_VALUES:
+        st.error("OPENAI_API_KEY missing/placeholder in .streamlit/secrets.toml")
         st.stop()
     return client_from_key(api_key)
 
@@ -105,6 +114,10 @@ st.caption(f"Signed in as: {username}")
 
 if st.button("Logout"):
     st.session_state.clear()
+    st.rerun()
+
+if st.button("Clear current transcript"):
+    st.session_state.pop("last_transcript", None)
     st.rerun()
 
 prompts = load_prompts()
@@ -186,10 +199,16 @@ with section1:
     stm_files = []
     if store_ids["ltm"]:
         ltm_files = list_store_files(client, store_ids["ltm"])
-        lcol.write(ltm_files)
+        if ltm_files:
+            lcol.dataframe(ltm_files, use_container_width=True)
+        else:
+            lcol.caption("No LTM files found.")
     if store_ids["stm"]:
         stm_files = list_store_files(client, store_ids["stm"])
-        scol.write(stm_files)
+        if stm_files:
+            scol.dataframe(stm_files, use_container_width=True)
+        else:
+            scol.caption("No STM files found.")
 
     st.subheader("Remove selected STM file")
     stm_file_ids = [f["file_id"] for f in stm_files]
