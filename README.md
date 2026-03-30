@@ -28,6 +28,43 @@ AUTH_SECRET_KEY = "<random long secret>"
 python -m streamlit run main.py
 ```
 
+## Docker (browser-ready local run)
+
+1. Copy environment template and fill values:
+
+```bash
+cp .env.example .env
+```
+
+2. Start with Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+3. Open in browser:
+
+```text
+http://localhost:8501
+```
+
+## Deployment
+
+### Render (example)
+
+This repo includes `render.yaml` using Docker deployment. Push to GitHub and connect the repository in Render.
+
+Set these environment variables in Render:
+- `OPENAI_API_KEY`
+- `AUTH_SECRET_KEY`
+
+## Connect this local repo to your GitHub remote
+
+```bash
+git remote add origin https://github.com/666ghj/MiroFish.git
+git push -u origin <your-branch>
+```
+
 ## Usage
 
 1. Sign up and log in.
@@ -62,3 +99,4 @@ python -m streamlit run main.py
 
 - No FAISS/torch/transformers local embedding pipeline is used.
 - State persistence is SQLite (`app_state.db`).
+- Secrets can be loaded from Streamlit secrets or environment variables.

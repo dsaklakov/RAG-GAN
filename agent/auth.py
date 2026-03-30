@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+import os
 import secrets
 import streamlit as st
 
@@ -7,7 +8,7 @@ from persistence.db import add_user, get_user_hash
 
 
 def _secret() -> str:
-    return st.secrets.get("AUTH_SECRET_KEY", "dev-auth-secret")
+    return st.secrets.get("AUTH_SECRET_KEY", os.getenv("AUTH_SECRET_KEY", "dev-auth-secret"))
 
 
 def _hash_password(username: str, password: str) -> str:
