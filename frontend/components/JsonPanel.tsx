@@ -1,0 +1,1 @@
+export default function JsonPanel({ title, value }: { title: string; value: unknown }) { return <section className="panel"><h2 className="mb-2 font-semibold text-sky-200">{title}</h2><pre className="max-h-80 overflow-auto text-xs text-slate-200">{JSON.stringify(value, null, 2)}</pre></section>; }

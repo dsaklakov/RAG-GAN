@@ -1,0 +1,1 @@
+export default function ArtifactsPage(){ return <main className="mx-auto max-w-7xl p-6"><section className="panel"><h1 className="text-2xl font-bold">Artifact View</h1><p className="mt-2 text-slate-300">Open an artifact through the Ask page or API endpoint GET /api/artifacts/{'{id}'}.</p></section></main> }

@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { background: #0f172a; color: #e2e8f0; }
+.panel { border: 1px solid rgb(51 65 85); background: rgb(15 23 42 / 0.82); border-radius: 0.75rem; padding: 1rem; }
+.label { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #38bdf8; }
+pre { white-space: pre-wrap; word-break: break-word; }

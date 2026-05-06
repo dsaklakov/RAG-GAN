@@ -1,0 +1,1 @@
+export default function ConfidenceLedgerPanel({ ledger }: { ledger: any }) { return <section className="panel"><h2 className="font-semibold text-purple-200">Confidence & Risk Ledger</h2><pre className="mt-2 text-xs">{JSON.stringify(ledger || {}, null, 2)}</pre></section>; }
