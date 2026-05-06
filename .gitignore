@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+backend/data/
+app_state.db
+frontend/node_modules/
+frontend/.next/
+.env

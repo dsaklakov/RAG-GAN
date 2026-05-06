@@ -1,0 +1,1 @@
+{"scripts":{"dev":"next dev -p 3000","build":"next build","lint":"next lint"},"dependencies":{"@types/node":"latest","@types/react":"latest","@types/react-dom":"latest","next":"latest","react":"latest","react-dom":"latest","typescript":"latest"},"devDependencies":{"autoprefixer":"latest","postcss":"latest","tailwindcss":"latest"}}
